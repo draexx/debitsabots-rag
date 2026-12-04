@@ -1,1 +1,94 @@
-# debitsabots-rag
+# De Bits a Bots — Knowledge Engine
+
+Motor de conocimiento técnico que transforma los contenidos publicados por
+**De Bits a Bots** en respuestas contextualizadas con fuentes verificables
+mediante Retrieval-Augmented Generation (RAG).
+
+> Proyecto de The Lab · creado por Pedro Carranza.
+
+## Estado
+
+La base del monorepo está preparada. La ingesta, Vectorize, Gemini y la interfaz
+de consultas se implementarán en fases posteriores.
+
+## Arquitectura prevista
+
+```text
+debitsabots-rag/
+├── apps/web/           # UI React para rag.debitsabots.com
+├── workers/api/        # API Worker para api.rag.debitsabots.com
+├── packages/shared/    # Contratos y tokens de marca compartidos
+└── scripts/ingest/     # Pipeline de extracción, chunking e indexación
+```
+
+## Dominios
+
+- Web: `rag.debitsabots.com`
+- API: `api.rag.debitsabots.com`
+- Autoría: `pedrocarranza.com`
+
+## Identidad
+
+- **Bits**: celeste eléctrico, lógica, datos y conocimiento.
+- **Bots**: naranja, automatización, creatividad y acción.
+- Base: navy y blanco.
+- El logo cerebral conserva la semántica hemisférica: creatividad a la
+  izquierda y lógica a la derecha.
+
+## Stack inicial
+
+- pnpm workspaces
+- TypeScript estricto
+- React + Vite
+- Cloudflare Workers
+- Cloudflare Pages
+
+La etapa RAG incorporará Cloudflare Vectorize, embeddings, generación
+asistida y una fuente explícita por cada respuesta.
+
+## Desarrollo
+
+Requisitos: Node.js 22+ y pnpm 10.
+
+```bash
+pnpm install
+pnpm check
+pnpm build
+```
+
+Para la web:
+
+```bash
+pnpm --filter @debitsabots/web dev
+```
+
+## Calidad
+
+```bash
+pnpm check
+pnpm build
+```
+
+GitHub Actions ejecuta ambas validaciones en cada push y pull request a `main`.
+
+## Seguridad y privacidad
+
+- Los secretos de producción se configuran en Cloudflare como Secrets.
+- No se versionan claves, `.env` locales ni contenido privado.
+- Las respuestas deberán incluir URLs fuente.
+- Las consultas no se almacenarán sin una decisión explícita y documentada.
+
+## Próximas fases
+
+1. Ingesta idempotente de `src/content/blog/`.
+2. Frontmatter, chunking y metadatos estables.
+3. Embeddings y upsert en Vectorize.
+4. Endpoint `/query` con filtros y umbrales configurables.
+5. Retrieval Inspector y fuentes verificables.
+6. Despliegues independientes de Web y API desde este monorepo.
+
+## Licencia
+
+MIT. Los nombres, logotipos y elementos visuales de De Bits a Bots y Pedro
+Carranza identifican su autoría y no se consideran reutilizables por la licencia
+como identidad propia de terceros.

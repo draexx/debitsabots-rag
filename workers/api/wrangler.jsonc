@@ -1,0 +1,5 @@
+{
+  "name": "debitsabots-rag-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-03"
+}
