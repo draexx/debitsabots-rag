@@ -5,5 +5,9 @@
     "types": ["@cloudflare/workers-types"],
     "rootDir": "../.."
   },
-  "include": ["src/**/*.ts", "../../packages/shared/src/**/*.ts"]
+  "include": [
+    "src/**/*.ts",
+    "../../packages/shared/src/**/*.ts",
+    "../../packages/api-runtime/src/**/*.ts"
+  ]
 }

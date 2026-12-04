@@ -1,38 +1,42 @@
-import type { ApiError } from "@debitsabots/shared";
+import { BRAND } from "@debitsabots/shared";
+import {
+  errorResponse,
+  healthResponse,
+  type VersionMetadata,
+} from "@debitsabots/api-runtime";
 
 export interface Env {
   GEMINI_API_KEY?: string;
-}
-
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
+  CF_VERSION_METADATA?: VersionMetadata;
 }
 
 const worker: ExportedHandler<Env> = {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/health") {
-      return json({
-        status: "operational",
-        service: "De Bits a Bots Knowledge Engine API",
-      });
+      return healthResponse(
+        {
+          name: "De Bits a Bots Knowledge Engine",
+          shortName: "DBB Knowledge Engine",
+          brand: BRAND.name,
+          owner: BRAND.owner,
+          ecosystem: "debitsabots.com",
+          console:
+            url.hostname === "api.rag.debitsabots.com"
+              ? "https://rag.debitsabots.com/"
+              : "https://debitsabots-rag.p-carranza.workers.dev/",
+        },
+        {
+          request,
+          ...(env.CF_VERSION_METADATA
+            ? { versionMetadata: env.CF_VERSION_METADATA }
+            : {}),
+        },
+      );
     }
 
-    const error: ApiError = {
-      error: {
-        code: "NOT_FOUND",
-        message: "Route not found",
-      },
-    };
-    return json(error, 404);
+    return errorResponse("NOT_FOUND", "Route not found", 404);
   },
 };
 

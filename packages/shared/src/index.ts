@@ -24,3 +24,19 @@ export interface ApiError {
     message: string;
   };
 }
+
+export interface HealthResponse {
+  service: {
+    name: string;
+    shortName: string;
+    brand: string;
+    owner: string;
+    ecosystem: string;
+    console: string;
+    endpoint: string;
+    version: string;
+    deployedAt: string | null;
+  };
+  status: "operational";
+  updatedAt: string;
+}

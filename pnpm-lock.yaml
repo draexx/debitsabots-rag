@@ -40,6 +40,16 @@ importers:
         specifier: ^8.4.0
         version: 8.4.1(@types/node@26.6.11)
 
+  packages/api-runtime:
+    dependencies:
+      '@debitsabots/shared':
+        specifier: workspace:*
+        version: link:../shared
+    devDependencies:
+      '@cloudflare/workers-types':
+        specifier: ^5.20261129.1
+        version: 5.20261202.1
+
   packages/shared: {}
 
   scripts/ingest:
@@ -50,6 +60,9 @@ importers:
 
   workers/api:
     dependencies:
+      '@debitsabots/api-runtime':
+        specifier: workspace:*
+        version: link:../../packages/api-runtime
       '@debitsabots/shared':
         specifier: workspace:*
         version: link:../../packages/shared
