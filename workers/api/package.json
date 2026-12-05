@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@debitsabots/api-runtime": "workspace:*",
-    "@debitsabots/shared": "workspace:*"
+    "@debitsabots/shared": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261129.1",

@@ -7,6 +7,7 @@ import type { EmbeddingRecord } from "@debitsabots/shared";
 export interface StoredChunkMetadata {
   documentId: string;
   chunkId: string;
+  text: string;
   slug: string;
   title: string;
   canonicalUrl: string;
@@ -25,6 +26,7 @@ function chunkMetadata(
   return {
     documentId: chunk.documentId,
     chunkId: chunk.id,
+    text: chunk.text,
     slug: chunk.document.slug,
     title: chunk.document.title,
     canonicalUrl: chunk.document.canonicalUrl,

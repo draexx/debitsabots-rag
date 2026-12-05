@@ -8,12 +8,16 @@ export type {
 
 export interface QueryRequest {
   question: string;
+  topK?: number;
+  minScore?: number;
 }
 
 export interface QueryResponse {
   answer: string;
   sources: import("./documents").SourceReference[];
+  retrievedCount: number;
   model: string;
+  embeddingModel: string;
   durationMs: number;
 }
 

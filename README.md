@@ -49,6 +49,8 @@ asistida y una fuente explícita por cada respuesta.
 La decisión actual usa Workers AI `@cf/baai/bge-m3` a 1024 dimensiones y
 similitud coseno. La justificación y los criterios de migración están en
 [`ADR-003`](./docs/architecture/ADR-003-embeddings.md).
+La API expone `POST /query`, valida top-k y umbral, recupera fuentes desde
+Vectorize y usa Gemini únicamente para sintetizar una respuesta sustentada.
 
 ## Desarrollo
 
