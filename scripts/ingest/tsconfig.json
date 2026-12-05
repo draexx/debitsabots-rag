@@ -3,7 +3,8 @@
   "compilerOptions": {
     "lib": ["ES2022"],
     "types": ["node"],
-    "rootDir": "../.."
+    "rootDir": "../..",
+    "rewriteRelativeImportExtensions": true
   },
   "include": ["src/**/*.ts", "../../packages/shared/src/**/*.ts"]
 }

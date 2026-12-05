@@ -1,15 +1,44 @@
-import {
-  articleSourceSchema,
-  type ArticleSource,
-  type SourceReference,
-} from "@debitsabots/shared/documents";
+import { resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { loadAstroArticles } from "./loader.ts";
 
-export function validateArticleSource(value: unknown): ArticleSource {
-  return articleSourceSchema.parse(value);
+const { values } = parseArgs({
+  options: {
+    "content-dir": {
+      type: "string",
+    },
+  },
+  strict: true,
+  allowPositionals: false,
+});
+
+const configuredContentDir =
+  values["content-dir"] ?? process.env.DRAEXX_SITE_CONTENT_DIR;
+
+if (!configuredContentDir) {
+  throw new Error(
+    "Set --content-dir or DRAEXX_SITE_CONTENT_DIR to the Astro blog directory",
+  );
 }
 
-export function describeSource(source: SourceReference): string {
-  return `${source.title} (${source.url})`;
-}
+const contentDir = resolve(configuredContentDir);
 
-console.log("De Bits a Bots ingestion pipeline scaffold");
+const articles = await loadAstroArticles(contentDir);
+
+console.log(
+  JSON.stringify(
+    {
+      contentDir,
+      indexedArticles: articles.length,
+      articles: articles.map((article) => ({
+        id: article.id,
+        slug: article.slug,
+        title: article.title,
+        wordCount: article.wordCount,
+        contentHash: article.contentHash,
+      })),
+    },
+    null,
+    2,
+  ),
+);

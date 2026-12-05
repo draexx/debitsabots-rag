@@ -9,8 +9,9 @@ Aceptado.
 El RAG debe indexar contenido del blog Astro de forma reproducible, presentar
 citas verificables y detectar cambios de contenido sin depender del contenido
 de un embedding. Los artículos actuales contienen frontmatter adicional como
-`author`, `published` y `cover_image`, pero el schema público de Astro no usa
-`published` para excluirlos.
+`author`, `published` y `cover_image`. `published` se reserva para el flujo de
+sincronización con DEV.to y no forma parte del schema de Astro que determina la
+visibilidad del sitio.
 
 ## Decisión
 
@@ -22,8 +23,10 @@ de un embedding. Los artículos actuales contienen frontmatter adicional como
   `{documentId}:chunk:{ordinal-en-cuatro-digitos}`.
 - La ingesta conserva título, descripción, fecha, fecha de actualización,
   tags, idioma, ruta fuente y hash SHA-256.
-- La decisión `indexable` pertenece a la ingesta; no se infiere del frontmatter
-  heredado `published`.
+- La decisión `indexable` pertenece a la ingesta; no se infiere de `published`.
+  Ese campo se usa para publicar/sincronizar en DEV.to. El workflow actual de
+  pedrocarranza.com incluso fuerza `published: false` en la copia enviada a
+  DEV.to, mientras los mismos artículos siguen publicados por Astro.
 - Los chunks conservan ordinal, encabezado de sección, offsets y estimación
   de tokens.
 - Las fuentes de respuesta incluyen `documentId` y `chunkId` para enlazar la
@@ -38,4 +41,5 @@ de un embedding. Los artículos actuales contienen frontmatter adicional como
 - La aplicación web importa únicamente `@debitsabots/shared/brand`, evitando
   incluir Zod en el bundle cliente.
 - La futura ingesta debe calcular el hash sobre contenido normalizado y
-  construir `indexable` explícitamente.
+  construir `indexable` explícitamente. Un futuro cambio que haga públicos los
+  artículos en DEV.to no debe alterar por sí solo el contenido indexado por RAG.

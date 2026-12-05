@@ -62,6 +62,17 @@ Para la web:
 pnpm --filter @debitsabots/web dev
 ```
 
+Para inspeccionar los artículos que entrarían a la ingesta:
+
+```bash
+pnpm --filter @debitsabots/ingest ingest:inspect \
+  --content-dir ../draexx.github.io/src/content/blog
+```
+
+También se puede definir `DRAEXX_SITE_CONTENT_DIR`. El adaptador procesa `.md`
+y `.mdx`, excluye frontmatter del texto, acepta `draft: true` o `status: draft`
+como señales de borrador y no interpreta `published` como estado de Astro.
+
 ## Calidad
 
 ```bash

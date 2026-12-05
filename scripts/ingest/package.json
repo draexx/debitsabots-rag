@@ -4,9 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit -p tsconfig.json"
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "ingest:inspect": "node --experimental-strip-types src/index.ts"
   },
   "dependencies": {
-    "@debitsabots/shared": "workspace:*"
+    "@debitsabots/shared": "workspace:*",
+    "gray-matter": "^4.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }
