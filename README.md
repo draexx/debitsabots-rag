@@ -8,10 +8,16 @@ mediante Retrieval-Augmented Generation (RAG).
 
 ## Estado
 
-La base del monorepo está preparada. La ingesta, Vectorize, Gemini y la interfaz
-de consultas se implementarán en fases posteriores.
+El MVP está operativo:
 
-## Arquitectura prevista
+- Ingesta Astro con Markdown/MDX.
+- Chunking reproducible con overlap.
+- Embeddings BGE-M3 en Workers AI.
+- Índice Cloudflare Vectorize.
+- API `/query` con Gemini y fuentes verificables.
+- Retrieval Inspector desplegado.
+
+## Arquitectura
 
 ```text
 debitsabots-rag/
@@ -38,16 +44,13 @@ domains se configuran declarativamente desde ambos archivos `wrangler.jsonc`.
 - El logo cerebral conserva la semántica hemisférica: creatividad a la
   izquierda y lógica a la derecha.
 
-## Stack inicial
+## Stack
 
 - pnpm workspaces
 - TypeScript estricto
 - React + Vite
 - Cloudflare Workers
 - Cloudflare Pages
-
-La etapa RAG incorporará Cloudflare Vectorize, embeddings, generación
-asistida y una fuente explícita por cada respuesta.
 
 La decisión actual usa Workers AI `@cf/baai/bge-m3` a 1024 dimensiones y
 similitud coseno. La justificación y los criterios de migración están en
@@ -125,23 +128,27 @@ pnpm test
 pnpm build
 ```
 
-GitHub Actions ejecuta ambas validaciones en cada push y pull request a `main`.
+GitHub Actions ejecuta typecheck, pruebas y build en cada push y pull request
+a `main`.
 
 ## Seguridad y privacidad
 
+- Las consultas no se guardan en una base de datos ni en analytics.
+- Workers AI procesa el embedding de la pregunta con zero data retention.
+- Gemini recibe la pregunta y los fragmentos recuperados exclusivamente para
+  sintetizar la respuesta.
 - Los secretos de producción se configuran en Cloudflare como Secrets.
 - No se versionan claves, `.env` locales ni contenido privado.
-- Las respuestas deberán incluir URLs fuente.
-- Las consultas no se almacenarán sin una decisión explícita y documentada.
+- Las respuestas incluyen URLs fuente y chunks recuperados.
 
-## Próximas fases
+Consulta [`docs/privacy-and-operations.md`](./docs/privacy-and-operations.md)
+para límites, terceros procesadores, retención, secretos y recuperación.
 
-1. Ingesta idempotente de `src/content/blog/`.
-2. Frontmatter, chunking y metadatos estables.
-3. Embeddings y upsert en Vectorize.
-4. Endpoint `/query` con filtros y umbrales configurables.
-5. Retrieval Inspector y fuentes verificables.
-6. Despliegues independientes de Web y API desde este monorepo.
+## Roadmap
+
+La fase de release pública está documentada en
+[`docs/roadmap.md`](./docs/roadmap.md). El siguiente trabajo se gestiona desde
+GitHub Projects y los issues vinculados.
 
 El seguimiento operativo está definido en [`docs/roadmap.md`](./docs/roadmap.md).
 Las decisiones arquitectónicas futuras se documentarán como ADRs bajo
