@@ -1,4 +1,5 @@
 export * from "./brand";
+export * from "./retrieval";
 export type {
   ArticleSource,
   ContentChunk,

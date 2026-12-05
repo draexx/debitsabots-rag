@@ -46,6 +46,10 @@ debitsabots-rag/
 La etapa RAG incorporará Cloudflare Vectorize, embeddings, generación
 asistida y una fuente explícita por cada respuesta.
 
+La decisión actual usa Workers AI `@cf/baai/bge-m3` a 1024 dimensiones y
+similitud coseno. La justificación y los criterios de migración están en
+[`ADR-003`](./docs/architecture/ADR-003-embeddings.md).
+
 ## Desarrollo
 
 Requisitos: Node.js 22+ y pnpm 10.
