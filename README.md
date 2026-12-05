@@ -82,6 +82,25 @@ La división usa `--max-tokens 500` y `--overlap-tokens 50` por defecto; ambos
 valores pueden configurarse también con `RAG_MAX_TOKENS` y
 `RAG_OVERLAP_TOKENS`.
 
+Para revisar el plan de indexación sin secretos:
+
+```bash
+pnpm --filter @debitsabots/ingest index:plan \
+  --content-dir ../draexx.github.io/src/content/blog
+```
+
+Para publicar embeddings:
+
+```bash
+export CLOUDFLARE_ACCOUNT_ID=...
+export CLOUDFLARE_API_TOKEN=...
+pnpm --filter @debitsabots/ingest index:publish \
+  --content-dir ../draexx.github.io/src/content/blog
+```
+
+El manifiesto local `.rag-index-manifest.json` evita reembeddear chunks sin
+cambios. No se versiona ni se imprime en logs sensibles.
+
 El Worker API declara los bindings `AI` y `RAG_INDEX`. El índice
 `debitsabots-rag-index` usa 1024 dimensiones y métrica coseno. Cada vector
 conserva `documentId`, `contentHash` y `embeddingFingerprint`; `documentId`
