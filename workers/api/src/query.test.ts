@@ -99,7 +99,7 @@ describe("RAG query", () => {
 
     expect(result).toMatchObject({
       retrievedCount: 1,
-      model: "gemini-2.5-flash",
+      model: "gemini-flash-latest",
       embeddingModel: "@cf/baai/bge-m3",
       sources: [
         {
@@ -115,5 +115,61 @@ describe("RAG query", () => {
     expect(env.AI.run).toHaveBeenCalledOnce();
     expect(env.RAG_INDEX.query).toHaveBeenCalledOnce();
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("discovers an available generation model after a 404", async () => {
+    const metadata = {
+      documentId: "blog:legacy-data",
+      chunkId: "blog:legacy-data:chunk:0000",
+      text: "Contenido recuperado.",
+      slug: "legacy-data",
+      title: "Datos legacy",
+      canonicalUrl: "https://pedrocarranza.com/blog/legacy-data/",
+      heading: "",
+      headingPath: "",
+      contentHash: "a".repeat(64),
+      embeddingFingerprint: "workers-ai:@cf/baai/bge-m3:1024:1",
+      pubDate: "2026-01-20T00:00:00.000Z",
+    };
+    const env = queryEnv([{ id: metadata.chunkId, score: 0.7, metadata }]);
+    let generationAttempts = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.endsWith("/models")) {
+          return new Response(
+            JSON.stringify({
+              models: [
+                {
+                  name: "models/gemini-2.0-flash",
+                  supportedGenerationMethods: ["generateContent"],
+                },
+              ],
+            }),
+            { status: 200 },
+          );
+        }
+        generationAttempts += 1;
+        if (generationAttempts === 1) return new Response(null, { status: 404 });
+        return new Response(
+          JSON.stringify({
+            candidates: [
+              { content: { parts: [{ text: "Respuesta [SOURCE 1]" }] } },
+            ],
+          }),
+          { status: 200 },
+        );
+      }),
+    );
+
+    const result = await runQuery(env, {
+      question: "¿Cómo modernizar datos legacy?",
+      topK: 5,
+      minScore: 0.35,
+    });
+
+    expect(result?.model).toBe("gemini-2.0-flash");
+    expect(generationAttempts).toBe(2);
   });
 });

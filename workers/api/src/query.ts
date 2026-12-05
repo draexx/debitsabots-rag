@@ -11,7 +11,8 @@ const MAX_QUESTION_LENGTH = 2_000;
 const DEFAULT_TOP_K = 5;
 const DEFAULT_MIN_SCORE = 0.35;
 const MAX_TOP_K = 12;
-const GENERATION_MODEL = "gemini-2.5-flash";
+const DEFAULT_GENERATION_MODEL = "gemini-flash-latest";
+let activeGenerationModel = DEFAULT_GENERATION_MODEL;
 
 const queryRequestSchema = z.object({
   question: z.string().trim().min(8).max(MAX_QUESTION_LENGTH),
@@ -35,6 +36,13 @@ interface GeminiResponse {
     content?: {
       parts?: Array<{ text?: string }>;
     };
+  }>;
+}
+
+interface GeminiModelsResponse {
+  models?: Array<{
+    name?: string;
+    supportedGenerationMethods?: string[];
   }>;
 }
 
@@ -122,18 +130,20 @@ async function generateAnswer(
   env: QueryEnv,
   question: string,
   chunks: RetrievedChunk[],
-): Promise<string> {
+): Promise<{ answer: string; model: string }> {
   if (!env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY is not configured");
   }
+  const apiKey = env.GEMINI_API_KEY;
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GENERATION_MODEL}:generateContent`,
+  const generate = (model: string) =>
+    fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-goog-api-key": env.GEMINI_API_KEY,
+        "x-goog-api-key": apiKey,
       },
       body: JSON.stringify({
         contents: [
@@ -145,13 +155,45 @@ async function generateAnswer(
         generationConfig: {
           temperature: 0.2,
           maxOutputTokens: 800,
+          thinkingConfig: {
+            thinkingBudget: 0,
+          },
         },
       }),
+      signal: AbortSignal.timeout(15_000),
     },
   );
 
-  if (!response.ok) {
-    throw new Error(`Gemini returned HTTP ${response.status}`);
+  let model = activeGenerationModel;
+  let response: Response | null = null;
+  try {
+    response = await generate(model);
+  } catch {
+    response = null;
+  }
+  if (!response || response.status === 404) {
+    const candidates = await discoverGenerationModels(apiKey, model);
+    for (const candidate of candidates.slice(0, 5)) {
+      model = candidate;
+      try {
+        response = await generate(model);
+        if (response.ok) {
+          activeGenerationModel = model;
+          break;
+        }
+        if (response.status !== 404) break;
+      } catch {
+        response = null;
+      }
+    }
+  }
+
+  if (!response?.ok) {
+    console.error("Gemini generation unavailable", {
+      status: response?.status ?? 0,
+      model,
+    });
+    throw new Error(`Gemini returned HTTP ${response?.status ?? "timeout"}`);
   }
 
   const payload = (await response.json()) as GeminiResponse;
@@ -160,7 +202,53 @@ async function generateAnswer(
     .join("")
     .trim();
   if (!answer) throw new Error("Gemini returned no answer");
-  return answer;
+  return { answer, model };
+}
+
+async function discoverGenerationModels(
+  apiKey: string,
+  failedModel: string,
+): Promise<string[]> {
+  const response = await fetch(
+    "https://generativelanguage.googleapis.com/v1beta/models",
+    {
+      headers: { "x-goog-api-key": apiKey },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Gemini model discovery returned HTTP ${response.status}`);
+  }
+
+  const payload = (await response.json()) as GeminiModelsResponse;
+  const names = (payload.models ?? [])
+    .filter((model) =>
+      model.supportedGenerationMethods?.includes("generateContent"),
+    )
+    .map((model) => model.name?.replace(/^models\//, ""))
+    .filter(
+      (name): name is string =>
+        !!name &&
+        name.startsWith("gemini-") &&
+        !/(?:tts|audio|image|live|vision)/i.test(name),
+    );
+  const candidates = Array.from(new Set(names))
+    .filter((name) => name !== failedModel)
+    .sort((a, b) => modelPriority(b) - modelPriority(a));
+
+  if (candidates.length === 0) {
+    throw new Error("No Gemini model supporting generateContent is available");
+  }
+  return candidates;
+}
+
+function modelPriority(name: string): number {
+  let score = 0;
+  if (name.includes("flash")) score += 100;
+  if (name.includes("2.5")) score += 20;
+  if (name.includes("2.0")) score += 35;
+  if (!name.includes("preview")) score += 10;
+  if (!name.includes("lite")) score += 5;
+  return score;
 }
 
 function publicSources(chunks: RetrievedChunk[]): SourceReference[] {
@@ -189,8 +277,9 @@ export async function runQuery(
   );
   if (chunks.length === 0) return null;
 
+  const generated = await generateAnswer(env, input.question, chunks);
   return {
-    answer: await generateAnswer(env, input.question, chunks),
+    answer: generated.answer,
     sources: publicSources(chunks),
     retrieved: chunks.map((chunk) => ({
       chunkId: chunk.metadata.chunkId,
@@ -201,7 +290,7 @@ export async function runQuery(
       score: chunk.score,
     })),
     retrievedCount: chunks.length,
-    model: GENERATION_MODEL,
+    model: generated.model,
     embeddingModel: EMBEDDING_CONFIG.model,
     durationMs: Date.now() - startedAt,
   };
