@@ -15,10 +15,20 @@ export interface QueryRequest {
 export interface QueryResponse {
   answer: string;
   sources: import("./documents").SourceReference[];
+  retrieved: RetrievedChunkPreview[];
   retrievedCount: number;
   model: string;
   embeddingModel: string;
   durationMs: number;
+}
+
+export interface RetrievedChunkPreview {
+  chunkId: string;
+  documentId: string;
+  title: string;
+  heading: string | null;
+  text: string;
+  score: number;
 }
 
 export interface ApiError {

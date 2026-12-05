@@ -192,6 +192,14 @@ export async function runQuery(
   return {
     answer: await generateAnswer(env, input.question, chunks),
     sources: publicSources(chunks),
+    retrieved: chunks.map((chunk) => ({
+      chunkId: chunk.metadata.chunkId,
+      documentId: chunk.metadata.documentId,
+      title: chunk.metadata.title,
+      heading: chunk.metadata.heading || null,
+      text: chunk.metadata.text,
+      score: chunk.score,
+    })),
     retrievedCount: chunks.length,
     model: GENERATION_MODEL,
     embeddingModel: EMBEDDING_CONFIG.model,
