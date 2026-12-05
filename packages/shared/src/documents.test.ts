@@ -40,6 +40,7 @@ describe("RAG content contract", () => {
       ordinal: 0,
       text: "Contenido recuperable.",
       heading: "Estrategia",
+      headingPath: ["Artículo", "Estrategia"],
       startOffset: 0,
       endOffset: 21,
       tokenEstimate: 5,

@@ -28,6 +28,7 @@ export const chunkSchema = z.object({
   ordinal: z.number().int().nonnegative(),
   text: z.string().min(1),
   heading: z.string().min(1).nullable(),
+  headingPath: z.array(z.string().min(1)).default([]),
   startOffset: z.number().int().nonnegative(),
   endOffset: z.number().int().positive(),
   tokenEstimate: z.number().int().positive(),

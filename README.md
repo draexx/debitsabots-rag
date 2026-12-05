@@ -72,6 +72,9 @@ pnpm --filter @debitsabots/ingest ingest:inspect \
 También se puede definir `DRAEXX_SITE_CONTENT_DIR`. El adaptador procesa `.md`
 y `.mdx`, excluye frontmatter del texto, acepta `draft: true` o `status: draft`
 como señales de borrador y no interpreta `published` como estado de Astro.
+La división usa `--max-tokens 500` y `--overlap-tokens 50` por defecto; ambos
+valores pueden configurarse también con `RAG_MAX_TOKENS` y
+`RAG_OVERLAP_TOKENS`.
 
 ## Calidad
 
