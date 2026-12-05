@@ -11,7 +11,7 @@ const MAX_QUESTION_LENGTH = 2_000;
 const DEFAULT_TOP_K = 5;
 const DEFAULT_MIN_SCORE = 0.35;
 const MAX_TOP_K = 12;
-const DEFAULT_GENERATION_MODEL = "gemini-flash-latest";
+const DEFAULT_GENERATION_MODEL = "gemini-3.5-flash";
 let activeGenerationModel = DEFAULT_GENERATION_MODEL;
 
 const queryRequestSchema = z.object({

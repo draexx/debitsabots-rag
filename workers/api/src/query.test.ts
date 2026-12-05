@@ -99,7 +99,7 @@ describe("RAG query", () => {
 
     expect(result).toMatchObject({
       retrievedCount: 1,
-      model: "gemini-flash-latest",
+      model: "gemini-3.5-flash",
       embeddingModel: "@cf/baai/bge-m3",
       sources: [
         {
