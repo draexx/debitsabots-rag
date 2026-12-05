@@ -1,0 +1,27 @@
+name: Research
+description: Registrar una investigación o decisión arquitectónica
+title: "research: "
+labels:
+  - research
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What must be decided or validated?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options
+      description: Compare the alternatives being considered.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision criteria
+      description: Correctness, cost, latency, security, portability, and maintenance.
+    validations:
+      required: true

@@ -87,6 +87,10 @@ GitHub Actions ejecuta ambas validaciones en cada push y pull request a `main`.
 5. Retrieval Inspector y fuentes verificables.
 6. Despliegues independientes de Web y API desde este monorepo.
 
+El seguimiento operativo está definido en [`docs/roadmap.md`](./docs/roadmap.md).
+Las decisiones arquitectónicas futuras se documentarán como ADRs bajo
+`docs/architecture/`.
+
 ## Licencia
 
 MIT. Los nombres, logotipos y elementos visuales de De Bits a Bots y Pedro
