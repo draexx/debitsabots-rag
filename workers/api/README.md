@@ -61,3 +61,19 @@ Si ningún chunk supera el umbral, la API devuelve `422`
 
 `GEMINI_API_KEY` debe configurarse como secreto del Worker. El prompt, la clave
 y los textos completos internos no se devuelven en errores o respuestas.
+
+## Protección
+
+- CORS permitido:
+  - `https://rag.debitsabots.com`
+  - preview web actual
+  - localhost Vite
+- `POST /query` exige `Content-Type: application/json`.
+- Payload declarado máximo: 16 KiB.
+- Límite nativo Cloudflare: 20 solicitudes por IP/minuto, por ubicación edge.
+- `OPTIONS /query` responde sin consumir cuota.
+- Respuestas 429 incluyen `Retry-After: 60`.
+- El binding `QUERY_RATE_LIMITER` usa namespace `1001`.
+
+El límite se distribuye por ubicación Cloudflare; para tráfico global estricto,
+complementar con una regla WAF de cuenta.

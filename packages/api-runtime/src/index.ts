@@ -37,6 +37,16 @@ export function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
+export function withHeaders(
+  response: Response,
+  headers: HeadersInit,
+): Response {
+  const next = new Response(response.body, response);
+  const additions = new Headers(headers);
+  additions.forEach((value, key) => next.headers.set(key, value));
+  return next;
+}
+
 export function errorResponse(
   code: string,
   message: string,
