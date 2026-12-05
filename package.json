@@ -9,6 +9,7 @@
   },
   "scripts": {
     "check": "pnpm -r run check",
+    "test": "pnpm -r --if-present run test",
     "build": "pnpm -r --if-present run build",
     "clean": "pnpm -r --if-present run clean"
   },

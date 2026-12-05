@@ -1,4 +1,4 @@
-import { BRAND } from "@debitsabots/shared";
+import { BRAND } from "@debitsabots/shared/brand";
 import {
   errorResponse,
   healthResponse,
