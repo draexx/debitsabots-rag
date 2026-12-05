@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 const API_URL =
   import.meta.env.VITE_API_URL ??
-  "https://debitsabots-rag-api.p-carranza.workers.dev";
+  "https://api.rag.debitsabots.com";
 
 type RuntimeStatus = "loading" | "operational" | "unavailable";
 
@@ -91,9 +91,12 @@ export function App() {
     <main className="app-shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="De Bits a Bots Knowledge Engine">
-          <span className="brand-symbol" aria-hidden="true">
-            D<span>B</span>
-          </span>
+          <img
+            src="/icon-brain.svg"
+            alt=""
+            className="h-full w-full object-contain"
+            aria-hidden="true"
+          />
           <span>
             <strong>{BRAND.name}</strong>
             <small>Knowledge Engine</small>

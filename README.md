@@ -27,6 +27,9 @@ debitsabots-rag/
 - API: `api.rag.debitsabots.com`
 - Autoría: `pedrocarranza.com`
 
+Los previews `.workers.dev` se conservan para validación técnica. Los custom
+domains se configuran declarativamente desde ambos archivos `wrangler.jsonc`.
+
 ## Identidad
 
 - **Bits**: celeste eléctrico, lógica, datos y conocimiento.

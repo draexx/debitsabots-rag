@@ -1,6 +1,14 @@
 {
   "name": "debitsabots-rag",
   "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "rag.debitsabots.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./apps/web/dist",
     "not_found_handling": "single-page-application"

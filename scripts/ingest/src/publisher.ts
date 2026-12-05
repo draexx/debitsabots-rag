@@ -149,7 +149,7 @@ export function createCloudflarePublisher(): IndexPublisher {
           .join("\n");
         const form = new FormData();
         form.set(
-          "body",
+          "vectors",
           new Blob([ndjson], { type: "application/x-ndjson" }),
           "vectors.ndjson",
         );

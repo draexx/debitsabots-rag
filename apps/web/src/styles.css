@@ -36,6 +36,15 @@ a { color: inherit; }
 }
 
 .brand { display: flex; align-items: center; gap: 0.9rem; text-decoration: none; }
+.brand > img {
+  width: 46px;
+  height: 46px;
+  padding: 5px;
+  border: 1px solid rgb(42 153 201 / 55%);
+  border-radius: 10px;
+  background: #0e3146;
+  object-fit: contain;
+}
 .brand-symbol {
   display: grid;
   width: 46px;
