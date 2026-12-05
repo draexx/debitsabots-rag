@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit -p tsconfig.json"
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
   },
   "dependencies": {
     "@debitsabots/api-runtime": "workspace:*",
     "@debitsabots/shared": "workspace:*"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261129.1"
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "vitest": "^5.1.2"
   }
 }

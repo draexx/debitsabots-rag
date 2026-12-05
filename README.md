@@ -80,10 +80,24 @@ La división usa `--max-tokens 500` y `--overlap-tokens 50` por defecto; ambos
 valores pueden configurarse también con `RAG_MAX_TOKENS` y
 `RAG_OVERLAP_TOKENS`.
 
+El Worker API declara los bindings `AI` y `RAG_INDEX`. El índice
+`debitsabots-rag-index` usa 1024 dimensiones y métrica coseno. Cada vector
+conserva `documentId`, `contentHash` y `embeddingFingerprint`; `documentId`
+es el metadata index habilitado para filtrado.
+
+Para recrearlo manualmente en otra cuenta:
+
+```bash
+pnpm dlx wrangler --config workers/api/wrangler.jsonc \
+  vectorize create debitsabots-rag-index \
+  --dimensions=1024 --metric=cosine
+```
+
 ## Calidad
 
 ```bash
 pnpm check
+pnpm test
 pnpm build
 ```
 

@@ -6,6 +6,8 @@ import {
 } from "@debitsabots/api-runtime";
 
 export interface Env {
+  AI: Ai;
+  RAG_INDEX: VectorizeIndex;
   GEMINI_API_KEY?: string;
   CF_VERSION_METADATA?: VersionMetadata;
 }
