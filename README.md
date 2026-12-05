@@ -1,5 +1,9 @@
 # De Bits a Bots — Knowledge Engine
 
+[![CI](https://github.com/draexx/debitsabots-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/draexx/debitsabots-rag/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/draexx/debitsabots-rag)](https://github.com/draexx/debitsabots-rag/releases)
+[![License](https://img.shields.io/github/license/draexx/debitsabots-rag)](LICENSE.md)
+
 Motor de conocimiento técnico que transforma los contenidos publicados por
 **De Bits a Bots** en respuestas contextualizadas con fuentes verificables
 mediante Retrieval-Augmented Generation (RAG).
@@ -149,6 +153,17 @@ para límites, terceros procesadores, retención, secretos y recuperación.
 La fase de release pública está documentada en
 [`docs/roadmap.md`](./docs/roadmap.md). El siguiente trabajo se gestiona desde
 GitHub Projects y los issues vinculados.
+
+## Releases
+
+Release Please agrupa commits convencionales en un Release PR. Al fusionarlo
+se crea el tag, `CHANGELOG.md` y la GitHub Release:
+
+- `feat:` → incremento minor.
+- `fix:` → incremento patch.
+- `feat!:` o `BREAKING CHANGE` → incremento major.
+
+La release inicial será `v1.0.0`.
 
 El seguimiento operativo está definido en [`docs/roadmap.md`](./docs/roadmap.md).
 Las decisiones arquitectónicas futuras se documentarán como ADRs bajo
