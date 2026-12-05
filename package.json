@@ -1,6 +1,6 @@
 {
   "name": "debitsabots-rag",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Technical knowledge engine for De Bits a Bots, powered by retrieval-augmented generation on Cloudflare.",
   "packageManager": "pnpm@10.20.0",
