@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/draexx/debitsabots-rag/compare/v1.0.0...v1.1.0) (2026-12-12)
+
+
+### Features
+
+* agregar workflow para publicación automática del blog ([b3d5ae0](https://github.com/draexx/debitsabots-rag/commit/b3d5ae06d438800415eaaa37df4a2c38ca510645))
+
+
+### Fixes
+
+* eliminar configuración de versión de lanzamiento en release-please ([7678357](https://github.com/draexx/debitsabots-rag/commit/767835730ee83e0c6029a6d1ced5b73db22a1e1a))
+
 ## [1.0.0](https://github.com/draexx/debitsabots-rag/compare/v0.1.0...v1.0.0) (2026-12-05)
 
 
