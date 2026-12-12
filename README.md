@@ -111,6 +111,25 @@ pnpm --filter @debitsabots/ingest index:publish \
 El manifiesto local `.rag-index-manifest.json` evita reembeddear chunks sin
 cambios. No se versiona ni se imprime en logs sensibles.
 
+### Publicación automática del blog
+
+El workflow `.github/workflows/index-blog.yml` revisa el contenido de
+`draexx.github.io/src/content/blog` cada seis horas y puede ejecutarse también
+desde **Actions → Index blog content → Run workflow**. Un push a `main` que
+modifique la ingesta o los contratos compartidos también activa la revisión.
+
+Configura estos secretos en **GitHub → Settings → Secrets and variables → Actions**:
+
+```text
+CLOUDFLARE_ACCOUNT_ID
+CLOUDFLARE_API_TOKEN
+```
+
+El token necesita permisos `Workers AI: Edit` y `Vectorize: Edit` sobre la cuenta
+de Cloudflare. El manifiesto se conserva en la caché de GitHub Actions, por lo
+que ejecuciones posteriores publican solamente artículos o fragmentos nuevos o
+modificados.
+
 El Worker API declara los bindings `AI` y `RAG_INDEX`. El índice
 `debitsabots-rag-index` usa 1024 dimensiones y métrica coseno. Cada vector
 conserva `documentId`, `contentHash` y `embeddingFingerprint`; `documentId`

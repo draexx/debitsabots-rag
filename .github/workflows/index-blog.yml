@@ -1,0 +1,66 @@
+name: Index blog content
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/ingest/**
+      - packages/shared/**
+      - pnpm-lock.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rag-blog-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RAG
+        uses: actions/checkout@v4
+
+      - name: Checkout blog
+        uses: actions/checkout@v4
+        with:
+          repository: draexx/draexx.github.io
+          ref: master
+          path: blog
+          sparse-checkout: |
+            src/content/blog
+          sparse-checkout-cone-mode: false
+
+      - name: Restore index manifest
+        uses: actions/cache@v4
+        with:
+          path: scripts/ingest/.rag-index-manifest.json
+          key: rag-index-manifest-v1-${{ github.run_id }}
+          restore-keys: |
+            rag-index-manifest-v1-
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Publish blog index
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        working-directory: scripts/ingest
+        run: |
+          node --experimental-strip-types src/index.ts \
+            --content-dir "$GITHUB_WORKSPACE/blog/src/content/blog" \
+            --manifest "$GITHUB_WORKSPACE/scripts/ingest/.rag-index-manifest.json" \
+            --publish
